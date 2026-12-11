@@ -1,0 +1,195 @@
+{
+  "schema": 1,
+  "owner": "yuhang997613",
+  "release": "2026-12",
+  "license": "MIT",
+  "directions": [
+    {
+      "id": "qis-toolchain",
+      "title": "QIS-1 ISA and compiler toolchain",
+      "question": "Can a variable-length instruction set express wave-field, quantum, MoE and tunnelling operations, and can it be lowered from a high-level DSL and executed in a simulator?",
+      "repos": ["qis-isa", "qslc", "qsl-compiler", "qis-simulator"]
+    },
+    {
+      "id": "five-domain-hardware",
+      "title": "Five-domain processor RTL and formal models",
+      "question": "What does a P/E/M/Q/A multi-domain processor look like at RTL level, and which control invariants can be stated formally?",
+      "repos": ["pcu-rtl", "rtl-formal"]
+    },
+    {
+      "id": "wave-runtime",
+      "title": "Wave-domain runtime, artifact lifecycle and rendering",
+      "question": "Can a complex wave-field representation serve as a common runtime substrate for tensors, model artifacts and images?",
+      "repos": ["wave-domain", "papercrane", "wave-renderer"]
+    },
+    {
+      "id": "gpu-runtime",
+      "title": "CPU-executable GPU and render runtime",
+      "question": "Can the whole GPU stack (device, queue, shader front-end, translation layer) be modelled deterministically in software so it is testable without a GPU?",
+      "repos": ["render-runtime"]
+    },
+    {
+      "id": "platform-runtime",
+      "title": "Platform runtime and service kernels",
+      "question": "Which operating-system-like services does a research runtime need, and can they run on stock CPython with no mandatory third-party dependencies?",
+      "repos": ["platform-core"]
+    },
+    {
+      "id": "quantum-stack",
+      "title": "Quantum simulation and protocol stack",
+      "question": "Can state-vector simulation, QKD/teleportation/QEC protocols and a communication stack share one dependency-light substrate?",
+      "repos": ["quantum-stack"]
+    },
+    {
+      "id": "os-kernels",
+      "title": "Bare-metal kernels and scheduler semantics",
+      "question": "Can the same process/scheduler/memory/IPC semantics be reproduced across C, Rust and a hosted model?",
+      "repos": ["os-kernels"]
+    }
+  ],
+  "repos": [
+    {
+      "name": "qis-isa",
+      "direction": "qis-toolchain",
+      "title": "QIS-1 Instruction Set & Encoding",
+      "language": "Python, C++ (source), Rust sketch",
+      "status": "public",
+      "maturity": "specification + reference encoders",
+      "summary": "Variable-length QIS-1 ISA for wave-field/quantum hybrid machines: 631-line specification, opcode and encoding tables, encoder/decoder source, static validators and LLVM/GCC/PyTorch backend material.",
+      "evidence": "Four of five root validators pass; 12/12 LTO checks; 42/42 QIS-to-QIS2 e2e checks; C++ has not been compiled because the LLVM TableGen layer was not exported.",
+      "limitations": "Source snapshot, not a buildable C++ toolchain; no LLVM toolchain in the export."
+    },
+    {
+      "name": "qslc",
+      "direction": "qis-toolchain",
+      "title": "QSL Compiler (Rust)",
+      "language": "Rust",
+      "status": "public",
+      "maturity": "working compiler + simulator",
+      "summary": "Standalone zero-dependency Rust compiler for QSL: lexer, parser, HIR, MIR, LIR, QIS2 container, cycle-level simulator.",
+      "evidence": "154/155 tests pass; the one failure is documented as an expected negative test; release build and CLI verified.",
+      "limitations": "One known failing test; QIS2 container has multiple historical layouts."
+    },
+    {
+      "name": "qsl-compiler",
+      "direction": "qis-toolchain",
+      "title": "QSL to QIS Compiler (Python)",
+      "language": "Python",
+      "status": "public",
+      "maturity": "experimental multi-generation compiler",
+      "summary": "Four Python compiler chains from QSL to QIS/QIS2, a register/CFG optimizer, a byte-level self-check and a corpus of demo programs and binaries.",
+      "evidence": "All 19 .qs programs compile; 2/2 chain-2 checks pass; 15/20 repository programs pass with 5 skips.",
+      "limitations": "The ten root micro-tests hardcode a monorepo path and fail in a clean clone; the regression harness needs sibling modules."
+    },
+    {
+      "name": "qis-simulator",
+      "direction": "qis-toolchain",
+      "title": "QIS Instruction Simulator & Debugger",
+      "language": "Python",
+      "status": "public",
+      "maturity": "debugger + profiler, with a known decoder defect",
+      "summary": "Cycle-level QIS simulators, a GDB-style debugger, disassembler and performance counters for quantum/wavefield/MoE/tunnelling opcodes.",
+      "evidence": "16 pytest tests pass; debugger executes four programs; 6/6 performance assertions pass.",
+      "limitations": "File-level decoder cannot encode BARRIER/HLT/POP/EMQ/BRH because the opcode field is six bits; legacy v2/RTL-model entries need monorepo modules."
+    },
+    {
+      "name": "pcu-rtl",
+      "direction": "five-domain-hardware",
+      "title": "PCU RTL & Five-Domain Fabric",
+      "language": "Verilog",
+      "status": "public",
+      "maturity": "simulatable core; incomplete integration",
+      "summary": "Synthesizable Verilog for a 5-stage QIS PCU, a five-domain (P/E/M/Q/Th) FSM and a CRU chip datapath with eMRAM, 5-port mesh NoC, Wave-MoE router and schedulers.",
+      "evidence": "Seven curated compile groups pass; QIS core testbench simulates 18 instructions to HALT; 40/69 testbenches elaborate cleanly.",
+      "limitations": "Five-domain and CRU chip tops need five qtm_* sources and qtm_gates that were not exported; 27/69 testbenches fail."
+    },
+    {
+      "name": "rtl-formal",
+      "direction": "five-domain-hardware",
+      "title": "RTL Formal Verification",
+      "language": "Coq/Rocq, Python",
+      "status": "public",
+      "maturity": "formal models + executable reference",
+      "summary": "Rocq/Coq semantics and proofs for QIS instructions, PEMQT control and QSL contracts, three NuSMV models, and a dependency-free Python reference harness.",
+      "evidence": "33/33 executable reference properties pass; 90/91 Python tests pass; 455 Coq declarations were inspected.",
+      "limitations": "Coq and NuSMV are not installed in the review environment, so the proofs and temporal models were not machine-checked in this export."
+    },
+    {
+      "name": "wave-domain",
+      "direction": "wave-runtime",
+      "title": "Wave-Domain Runtime & Bridges",
+      "language": "Python",
+      "status": "public",
+      "maturity": "core runtime + research bridges",
+      "summary": "Complex wave tensor model and runtime, cross-subsystem bridge, string-world simulation, neural/quantum continuum and branch/LSU RTL testbenches.",
+      "evidence": "12/12 import smoke passes; core tensor/operator demo passes; 377 tests pass and 10 fail in the main suite.",
+      "limitations": "Two known defects (unguarded ThousandCraneCoordinator, complex scalar __add__) account for the ten failures; some bridges need un-exported sibling assets."
+    },
+    {
+      "name": "papercrane",
+      "direction": "wave-runtime",
+      "title": "Papercrane Artifact Lifecycle",
+      "language": "Python, RTL assets",
+      "status": "public",
+      "maturity": "library with a small defect set",
+      "summary": "Lifecycle, evolution and resource management for self-contained wave-domain model artifacts: lifecycle state machine, evolver, scheduler, pools, quantisation, registry and meta-crane coordination.",
+      "evidence": "29/29 unit tests pass; import exposes 102 names; lifecycle/morph/pool smokes pass.",
+      "limitations": "unfold() is lossy and .pcr load() drops tensors; the unit suite is narrow (MetaCrane only); some unified tests need a native kernel."
+    },
+    {
+      "name": "wave-renderer",
+      "direction": "wave-runtime",
+      "title": "Wave-Field Software Renderer",
+      "language": "Python",
+      "status": "public",
+      "maturity": "research renderer / demo",
+      "summary": "Pure-Python wave-field rendering stack: scalar field decode, named render passes, post-processing, frame buffer, CPU ray tracer and fusion tracer.",
+      "evidence": "Two renderer demos pass in 9.65 s and 27.66 s; a 160x90 ray-traced image was generated out of tree; benchmarks run.",
+      "limitations": "No unit-test framework and no image writer; five of eight root modules need un-exported siblings; some post-FX paths disagree."
+    },
+    {
+      "name": "render-runtime",
+      "direction": "gpu-runtime",
+      "title": "GPU & Render Runtime (Rust)",
+      "language": "Rust",
+      "status": "public",
+      "maturity": "deterministic CPU model",
+      "summary": "CPU-executable model of a GPU stack: device/memory model, queue and command submission, WGPU-shaped API, HLSL-to-QSL shader front-end, firmware and DX12/Vulkan-shaped translation layer.",
+      "evidence": "58 tests pass across five self-contained crates; metadata, check and test are locked offline; two demos run.",
+      "limitations": "Three crates need the sibling qslc compiler and are excluded (420 of 478 tests); fences and command submission are modelled, not executed."
+    },
+    {
+      "name": "platform-core",
+      "direction": "platform-runtime",
+      "title": "Platform Runtime & Services",
+      "language": "Python",
+      "status": "public",
+      "maturity": "runtime library",
+      "summary": "Single source of truth, simulated heterogeneous fabric and stack orchestrator plus twenty service kernels: cache, config, event bus, plugin, queue, workflow, stream, codec, memory, net, fs, db, security, search and observability.",
+      "evidence": "26/26 modules import; 24/26 import with the standard library only; 20/21 offline module demos exit 0; fabric and stack demos run.",
+      "limitations": "Several docstrings advertise unimplemented async/persistence/timeout behaviour; weave_proto crashes on short input; codec binary round-trip is asymmetric."
+    },
+    {
+      "name": "quantum-stack",
+      "direction": "quantum-stack",
+      "title": "Quantum Base & Communication Stack",
+      "language": "Python",
+      "status": "public",
+      "maturity": "classical simulation of quantum protocols",
+      "summary": "Dependency-light state-vector/density-matrix simulator, communication/storage/orchestration stack, BB84/teleportation/QEC flows, virtual lab and teaching-video package.",
+      "evidence": "475/475 quantum_base checks; 153/153 quantum_comm assertions; 12 pytest tests; 28/28 platform-extension checks; 6/6 Qiskit parity checks.",
+      "limitations": "No quantum hardware and no quantum advantage; QKD is protocol-level simulation; PCB backend needs an un-exported OS module (5 pass / 2 fail)."
+    },
+    {
+      "name": "os-kernels",
+      "direction": "os-kernels",
+      "title": "OS Kernels (Rust & C)",
+      "language": "Rust, C, Python",
+      "status": "public",
+      "maturity": "research kernels",
+      "summary": "Two bare-metal microkernels, a hosted Rust OS core, a Linux sched_class prototype and Python tooling, with matching scheduler/memory/IPC/syscall semantics.",
+      "evidence": "12 Rust tests pass; 23/23 C host assertions pass; the 32-bit C kernel builds and boots in QEMU i386; scenario and line-protocol service run.",
+      "limitations": "The freestanding Rust kernel links but was not booted under QEMU; the Linux module cannot compile out of tree; several syscalls return ENOSYS."
+    }
+  ]
+}
