@@ -3,6 +3,8 @@
 [![CI](https://github.com/yuhang997613/research-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/yuhang997613/research-portfolio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+**English** · [中文](README.zh-CN.md)
+
 A curated, MIT-licensed release of **13 single-purpose repositories** from an
 independent research program on wave-field and multi-domain computing. The
 repositories form a vertical stack: an instruction set, two compilers, a

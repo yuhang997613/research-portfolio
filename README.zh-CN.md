@@ -3,6 +3,8 @@
 [![CI](https://github.com/yuhang997613/research-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/yuhang997613/research-portfolio/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
+**中文** · [English](README.md)
+
 这是一套 **13 个单用途仓库** 的公开开源版本，来自一个关于**波场 / 多物理域计算**的独立研究计划。仓库构成一条纵向技术栈：指令集、两套编译器、仿真器/调试器、处理器 RTL 与形式化模型、波场运行时、GPU 运行时、平台运行时、量子模拟栈和裸机内核。
 
 这不是把整个单体仓库直接公开。每个公开仓库只回答一个问题，具备：
